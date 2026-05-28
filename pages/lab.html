@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovation Lab - Infinity Bread</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 自定义 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        'fade-in': 'fadeIn 1.5s ease-out forwards'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'scale(1.1)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-neutral-900 text-white">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-neutral-900/80 backdrop-blur-md border-b border-white/10">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <a href="../index.html" class="text-xl font-light">Infinity Bread</a>
+                <button class="text-white/80 hover:text-white">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="pt-24">
+        <!-- 标题区域 -->
+        <section class="container mx-auto px-4 mb-24">
+            <h1 class="text-5xl font-light mb-6">Innovation Lab</h1>
+            <p class="text-xl text-neutral-400 max-w-2xl">Where science meets artisanal baking. Step into our experimental space where we craft the future of bread.</p>
+        </section>
+
+        <!-- 发酵实验室 -->
+        <section class="mb-32">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-light mb-8">Fermentation Lab</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- 实验室图片 -->
+                    <div class="aspect-[16/9] bg-neutral-800 rounded-lg overflow-hidden">
+                        <img src="../images/lab/fermentation-lab.jpg" alt="Fermentation Lab" class="w-full h-full object-cover">
+                    </div>
+                    <!-- 数据看板 -->
+                    <div class="bg-neutral-800/50 backdrop-blur rounded-lg p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <!-- 温度控制 -->
+                            <div class="flex flex-col items-center justify-between h-[300px] p-6 bg-neutral-900/50 rounded-lg border border-white/5">
+                                <div class="flex flex-col items-center space-y-2">
+                                    <div class="text-4xl font-light" id="tempDisplay">19.6°C</div>
+                                    <input type="range" 
+                                           min="15" 
+                                           max="30" 
+                                           step="0.1" 
+                                           value="19.6"
+                                           class="h-48 -rotate-90 accent-purple-500"
+                                           id="tempControl"
+                                           oninput="updateValue('tempDisplay', this.value, '°C')">
+                                </div>
+                                <div class="text-sm text-neutral-400 text-center w-full">Temperature</div>
+                            </div>
+
+                            <!-- 湿度控制 -->
+                            <div class="flex flex-col items-center justify-between h-[300px] p-4 bg-neutral-900/50 rounded-lg border border-white/5">
+                                <div class="flex flex-col items-center space-y-2">
+                                    <div class="text-4xl font-light" id="humidityDisplay">75%</div>
+                                    <input type="range" 
+                                           min="50" 
+                                           max="95" 
+                                           value="75"
+                                           class="h-48 -rotate-90 accent-purple-500"
+                                           id="humidityControl"
+                                           oninput="updateValue('humidityDisplay', this.value, '%')">
+                                </div>
+                                <div class="text-sm text-neutral-400 text-center w-full">Humidity</div>
+                            </div>
+
+                            <!-- 发酵时间控制 -->
+                            <div class="flex flex-col items-center justify-between h-[300px] p-4 bg-neutral-900/50 rounded-lg border border-white/5">
+                                <div class="flex flex-col items-center space-y-2">
+                                    <div class="text-4xl font-light" id="timeDisplay">106h</div>
+                                    <input type="range" 
+                                           min="24" 
+                                           max="120" 
+                                           value="106"
+                                           class="h-48 -rotate-90 accent-purple-500"
+                                           id="timeControl"
+                                           oninput="updateValue('timeDisplay', this.value, 'h')">
+                                </div>
+                                <div class="text-sm text-neutral-400 text-center w-full">Fermentation Time</div>
+                            </div>
+
+                            <!-- 活性菌种控制 -->
+                            <div class="flex flex-col items-center justify-between h-[300px] p-4 bg-neutral-900/50 rounded-lg border border-white/5">
+                                <div class="flex flex-col items-center space-y-2">
+                                    <div class="text-4xl font-light" id="culturesDisplay">8</div>
+                                    <input type="range" 
+                                           min="1" 
+                                           max="15" 
+                                           value="8"
+                                           class="h-48 -rotate-90 accent-purple-500"
+                                           id="culturesControl"
+                                           oninput="updateValue('culturesDisplay', this.value, '')">
+                                </div>
+                                <div class="text-sm text-neutral-400 text-center w-full">Active Cultures</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 谷物研究室 -->
+        <section class="mb-32 bg-neutral-800 py-24">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-light mb-8">Grain Research Lab</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- 数据看板 -->
+                    <div class="space-y-8">
+                        <div class="bg-neutral-900/50 backdrop-blur rounded-lg p-6">
+                            <div class="text-sm text-neutral-400 mb-2">Ancient Grains in Study</div>
+                            <div class="text-4xl font-light">12</div>
+                            <div class="h-1 bg-neutral-700 mt-4">
+                                <div class="h-full bg-purple-500 w-3/4"></div>
+                            </div>
+                        </div>
+                        <div class="bg-neutral-900/50 backdrop-blur rounded-lg p-6">
+                            <div class="text-sm text-neutral-400 mb-2">Protein Content Analysis</div>
+                            <div class="text-4xl font-light">14.2%</div>
+                            <div class="h-1 bg-neutral-700 mt-4">
+                                <div class="h-full bg-purple-500 w-1/2"></div>
+                            </div>
+                        </div>
+                        <div class="bg-neutral-900/50 backdrop-blur rounded-lg p-6">
+                            <div class="text-sm text-neutral-400 mb-2">Gluten Development</div>
+                            <div class="text-4xl font-light">85%</div>
+                            <div class="h-1 bg-neutral-700 mt-4">
+                                <div class="h-full bg-purple-500 w-4/5"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 实验室图片 -->
+                    <div class="aspect-[16/9] bg-neutral-900 rounded-lg overflow-hidden">
+                        <img src="../images/lab/grain-research-lab.jpg" alt="Grain Research Lab" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 添加 JavaScript -->
+    <script>
+        function updateValue(displayId, value, unit) {
+            document.getElementById(displayId).textContent = value + unit;
+        }
+    </script>
+</body>
+</html> 
